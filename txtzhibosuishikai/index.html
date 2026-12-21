@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>txt直播_在线直播与直播回放_直播资讯</title>
+<meta name="description" content="txt直播品牌官网，提供高清在线直播、热门直播回放与直播资讯，覆盖体育赛事、音乐现场与知识分享，支持多端流畅观看。">
+<meta name="keywords" content="txt直播,在线直播,直播回放,直播资讯,高清直播">
+<link rel="canonical" href="https://www.txtzhibo.example/">
+<meta property="og:title" content="txt直播_在线直播与直播回放_直播资讯">
+<meta property="og:description" content="txt直播提供高清在线直播、直播回放与直播资讯，多端流畅观看。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1f3b73">
+<style>
+:root{
+  --brand:#1f3b73;
+  --brand-2:#2f6fed;
+  --accent:#e8792b;
+  --ink:#182234;
+  --ink-2:#42506b;
+  --line:#d9e0ec;
+  --bg:#f5f8fd;
+  --card:#ffffff;
+  --ok:#1f8a5b;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(24,34,52,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  font-size:1rem;
+  line-height:1.75;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{width:min(1200px,92vw);margin:0 auto}
+
+/* 顶部条 */
+.topbar{
+  background:var(--brand);color:#dbe6ff;font-size:.85rem;
+}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.5rem 0;flex-wrap:wrap}
+.topbar strong{color:#fff}
+
+/* 导航 */
+header.site{
+  position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+}
+.nav-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{
+  font-size:1.35rem;font-weight:800;letter-spacing:.5px;color:var(--brand);
+  display:flex;align-items:center;gap:.5rem;white-space:nowrap;
+}
+.logo .dot{width:.7rem;height:.7rem;border-radius:50%;background:var(--accent);display:inline-block}
+nav.main{margin-left:auto}
+nav.main ul{display:flex;list-style:none;margin:0;padding:0;gap:.15rem;flex-wrap:wrap}
+nav.main a{
+  display:block;padding:.45rem .8rem;border-radius:10px;color:var(--ink-2);
+  font-size:.95rem;font-weight:600;text-decoration:none;transition:.2s;
+}
+nav.main a:hover{background:#e8f0ff;color:var(--brand)}
+nav.main a[aria-current="true"]{background:var(--brand);color:#fff}
+.burger{
+  display:none;background:var(--brand);color:#fff;border:0;border-radius:10px;
+  padding:.5rem .8rem;font-size:.9rem;
+}
+
+/* Hero */
+.hero{
+  background:linear-gradient(140deg,#1f3b73 0%,#2f6fed 60%,#4b8bf5 100%);
+  color:#fff;padding:3.4rem 0 3rem;position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;right:-8vw;top:-6vw;width:38vw;height:38vw;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.28),rgba(255,255,255,0) 70%);
+}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:2.4rem;align-items:center}
+.hero h1{font-size:clamp(1.7rem,3.6vw,2.7rem);line-height:1.25;margin:.6rem 0 1rem;font-weight:800}
+.hero p.lead{font-size:clamp(.98rem,1.6vw,1.1rem);color:#dbe6ff;margin:0 0 1.6rem;max-width:36em}
+.eyebrow{
+  display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
+  padding:.25rem .75rem;border-radius:999px;font-size:.82rem;letter-spacing:1px;
+}
+.hero-actions{display:flex;gap:.7rem;flex-wrap:wrap}
+.btn{
+  display:inline-block;padding:.7rem 1.4rem;border-radius:12px;font-weight:700;
+  text-decoration:none;transition:.2s;border:1px solid transparent;
+}
+.btn-primary{background:#fff;color:var(--brand)}
+.btn-primary:hover{background:#e7efff;text-decoration:none;transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.5)}
+.btn-ghost:hover{background:rgba(255,255,255,.22);text-decoration:none}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+.hero-stats div{background:rgba(255,255,255,.12);border-radius:14px;padding:.9rem 1rem;text-align:center}
+.hero-stats b{display:block;font-size:1.35rem}
+.hero-stats span{font-size:.82rem;color:#cfe0ff}
+.hero-visual{
+  border-radius:22px;overflow:hidden;box-shadow:0 24px 50px rgba(10,20,45,.35);
+  border:4px solid rgba(255,255,255,.25);
+}
+.hero-visual img{aspect-ratio:16/10;object-fit:cover;width:100%}
+
+/* 通用 section */
+section{padding:3.2rem 0}
+.sec-head{max-width:760px;margin-bottom:1.8rem}
+.sec-head .kicker{color:var(--accent);font-weight:800;font-size:.85rem;letter-spacing:1.5px}
+.sec-head h2{font-size:clamp(1.35rem,2.6vw,1.95rem);margin:.35rem 0 .6rem;line-height:1.3}
+.sec-head p{color:var(--ink-2);margin:0}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* 直播卡片网格 */
+.search-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.search-row input[type="search"]{
+  flex:1 1 260px;padding:.7rem 1rem;border:1px solid var(--line);border-radius:12px;
+  font-size:1rem;background:#fff;color:var(--ink);
+}
+.search-row input[type="search"]:focus{border-color:var(--brand-2)}
+.tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.tag{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;
+  padding:.35rem .95rem;font-size:.88rem;font-weight:600;transition:.2s;
+}
+.tag:hover{border-color:var(--brand-2);color:var(--brand)}
+.tag.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.grid-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;transition:.25s;box-shadow:var(--shadow);
+}
+.card:hover{transform:translateY(-4px);border-color:#b8ccf2;box-shadow:0 16px 36px rgba(24,34,52,.12)}
+.card .thumb{position:relative;background:#e6eefc}
+.card .thumb img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.badge{
+  position:absolute;left:.7rem;top:.7rem;background:var(--accent);color:#fff;
+  font-size:.75rem;font-weight:700;padding:.15rem .55rem;border-radius:8px;
+}
+.badge.live{background:#d33b3b}
+.card-body{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.6rem;flex:1}
+.card-body h3{font-size:1.05rem;margin:0;line-height:1.4}
+.card-body p{margin:0;color:var(--ink-2);font-size:.92rem;flex:1}
+.meta{font-size:.82rem;color:#6b7a97;display:flex;gap:.8rem;flex-wrap:wrap}
+.card-foot{display:flex;gap:.5rem;align-items:center;padding-top:.2rem}
+.mini-btn{
+  border:1px solid var(--line);background:#f7faff;color:var(--ink-2);border-radius:9px;
+  padding:.35rem .7rem;font-size:.85rem;font-weight:600;transition:.2s;
+}
+.mini-btn:hover{border-color:var(--brand-2);color:var(--brand)}
+.mini-btn.on{background:#e6f4ec;border-color:#9ad4b6;color:var(--ok)}
+[hidden]{display:none !important}
+.empty-tip{
+  background:#fff5e9;border:1px dashed #e8b784;color:#8a4b17;border-radius:12px;
+  padding:1rem 1.2rem;margin-top:1rem;
+}
+
+/* 特色/数据 */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;transition:.25s}
+.step:hover{border-color:#b8ccf2;transform:translateY(-3px)}
+.step h3{margin:.2rem 0 .5rem;font-size:1.05rem}
+.step p{margin:0;color:var(--ink-2);font-size:.93rem}
+.step .num{
+  width:2.2rem;height:2.2rem;border-radius:50%;background:var(--brand);color:#fff;
+  display:grid;place-items:center;font-weight:800;font-size:.95rem;
+}
+
+/* 图文交替 */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:center}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow)}
+.split h2{font-size:clamp(1.3rem,2.4vw,1.85rem);margin-top:0}
+.split ul{margin:0;padding-left:1.1rem;color:var(--ink-2)}
+.split ul li{margin-bottom:.5rem}
+
+/* 资讯列表 */
+.news-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.news{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem 1.3rem;
+  display:flex;flex-direction:column;gap:.5rem;transition:.25s;
+}
+.news:hover{border-color:#b8ccf2;transform:translateY(-3px)}
+.news h3{margin:0;font-size:1.05rem;line-height:1.45}
+.news p{margin:0;color:var(--ink-2);font-size:.93rem}
+.news .date{font-size:.8rem;color:#6b7a97;font-weight:600}
+
+/* FAQ */
+.faq{display:grid;gap:.8rem}
+details.qa{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 1.1rem;
+  transition:.2s;
+}
+details.qa[open]{border-color:#b8ccf2;box-shadow:var(--shadow)}
+details.qa summary{
+  cursor:pointer;list-style:none;padding:.95rem 0;font-weight:700;color:var(--ink);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary::after{content:"+";font-size:1.3rem;color:var(--brand-2);font-weight:800}
+details.qa[open] summary::after{content:"–"}
+details.qa .ans{color:var(--ink-2);font-size:.94rem;padding:0 0 1rem}
+
+/* 订阅/CTA */
+.cta{
+  background:linear-gradient(120deg,#16294f,#2f6fed);color:#fff;border-radius:24px;
+  padding:2.6rem 2rem;text-align:center;box-shadow:0 18px 40px rgba(24,34,52,.18);
+}
+.cta h2{font-size:clamp(1.3rem,2.4vw,1.9rem);margin-top:0}
+.cta p{color:#d6e3ff;max-width:44em;margin:0 auto 1.5rem}
+.subscribe{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;max-width:520px;margin:0 auto}
+.subscribe input{
+  flex:1 1 240px;padding:.75rem 1rem;border-radius:12px;border:0;font-size:1rem;color:var(--ink);
+}
+.subscribe button{
+  padding:.75rem 1.5rem;border-radius:12px;border:0;background:var(--accent);color:#fff;font-weight:800;
+}
+.subscribe button:hover{background:#d0691c}
+.form-note{font-size:.85rem;color:#c6d8ff;margin-top:.8rem;min-height:1.4em}
+
+/* 页脚 */
+footer.site{background:#101c33;color:#b9c7e2;padding:2.6rem 0 1.6rem;margin-top:1rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem}
+footer.site h3{color:#fff;font-size:1rem;margin:0 0 .8rem}
+footer.site ul{list-style:none;margin:0;padding:0}
+footer.site li{margin-bottom:.45rem;font-size:.92rem}
+footer.site a{color:#b9c7e2}
+footer.site a:hover{color:#fff}
+footer.site .brand{font-size:1.3rem;font-weight:800;color:#fff}
+.foot-bottom{
+  border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;
+  font-size:.85rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+}
+
+/* 回到顶部 */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;z-index:60;background:var(--brand);color:#fff;
+  border:0;border-radius:50%;width:3rem;height:3rem;font-size:1.1rem;font-weight:800;
+  box-shadow:0 10px 24px rgba(24,34,52,.28);opacity:0;pointer-events:none;transition:.25s;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand-2)}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:5.5rem;transform:translateX(-50%) translateY(1rem);
+  background:#101c33;color:#fff;padding:.7rem 1.2rem;border-radius:12px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:.25s;z-index:80;box-shadow:0 12px 30px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* 媒体查询 */
+@media (max-width:1024px){
+  .hero .wrap{grid-template-columns:1fr;gap:1.8rem}
+  .hero-visual{order:-1}
+  .grid-cards{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .burger{display:inline-block;margin-left:auto}
+  nav.main{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    display:none;padding:.6rem .8rem 1rem;
+  }
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;gap:.2rem}
+  nav.main a{padding:.7rem .9rem}
+  .grid-cards{grid-template-columns:1fr}
+  .news-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr}
+  .hero{padding:2.2rem 0 2.4rem}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  section{padding:2.2rem 0}
+  .foot-grid{grid-template-columns:1fr}
+  .cta{padding:2rem 1.1rem}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"txt直播",
+  "url":"https://www.txtzhibo.example/",
+  "inLanguage":"zh-CN",
+  "description":"txt直播品牌官网，提供高清在线直播、直播回放与直播资讯服务。",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.txtzhibo.example/?s={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"txt直播",
+  "url":"https://www.txtzhibo.example/",
+  "logo":"https://images.unsplash.com/photo-1593784991095-a205069470b6?auto=format&fit=crop&w=300&q=60",
+  "sameAs":["https://www.txtzhibo.example/about"],
+  "description":"txt直播是一个专注高清在线直播与直播回放的品牌直播平台。"
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>今日直播 <strong>36</strong> 场 · 在线观众 <strong>18.6 万</strong></span>
+    <span>txt直播 · 高清不卡顿，多端同步观看</span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top"><span class="dot"></span>txt直播</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="mainnav">菜单</button>
+    <nav class="main" id="mainnav" aria-label="主导航">
+      <ul>
+        <li><a href="#live" aria-current="true">热门直播</a></li>
+        <li><a href="#why">为什么选择</a></li>
+        <li><a href="#scenes">直播场景</a></li>
+        <li><a href="#replay">回放精选</a></li>
+        <li><a href="#news">直播资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">TXT LIVE · 高清在线直播</span>
+        <h1>txt直播：随时开播，清晰回看每一个高光时刻</h1>
+        <p class="lead">txt直播是一个面向观众与创作者的品牌直播平台，聚合体育赛事、音乐现场、知识分享与生活方式直播。无论是实时观看还是赛后回放，都能在多端保持稳定流畅的画面与音质。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#live">进入热门直播</a>
+          <a class="btn btn-ghost" href="#replay">查看直播回放</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>36</b><span>今日主播次</span></div>
+          <div><b>4K</b><span>最高直播画质</span></div>
+          <div><b>99.9%</b><span>直播稳定在线</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=60" alt="txt直播演播厅中的多机位直播画面与导播台" loading="eager" width="900" height="563">
+      </div>
+    </div>
+  </section>
+
+  <!-- 直播推荐 -->
+  <section id="live">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">LIVE NOW</span>
+        <h2>txt直播热门直播推荐</h2>
+        <p>按主题筛选或直接搜索直播标题、主播与关键词，前端即时反馈结果，帮助你快速找到正在进行的直播场次。</p>
+      </div>
+
+      <div class="search-row">
+        <label class="visually-hidden" for="q" style="position:absolute;left:-9999px">搜索直播</label>
+        <input id="q" type="search" placeholder="搜索直播标题、主播或关键词，例如：赛事、音乐、知识">
+      </div>
+
+      <div class="tags" id="tags" role="group" aria-label="直播标签筛选">
+        <button class="tag active" data-tag="all">全部</button>
+        <button class="tag" data-tag="赛事">体育赛事</button>
+        <button class="tag" data-tag="音乐">音乐现场</button>
+        <button class="tag" data-tag="知识">知识分享</button>
+        <button class="tag" data-tag="生活">生活方式</button>
+      </div>
+
+      <div class="grid-cards" id="cardGrid">
+        <article class="card" data-tag="赛事" data-title="城市马拉松 txt直播全程跟拍">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=700&q=60" alt="txt直播跟拍城市马拉松赛道选手奔跑画面" loading="lazy" width="700" height="394">
+            <span class="badge live">直播中</span>
+          </div>
+          <div class="card-body">
+            <h3>城市马拉松 · txt直播全程跟拍</h3>
+            <p>多机位跟拍与实时配速数据同步，txt直播带你从起跑线看到终点冲线，沿途观众呐喊尽收画面。</p>
+            <div class="meta"><span>赛事频道</span><span>18,240 人观看</span></div>
+            <div class="card-foot">
+              <button class="mini-btn like" type="button">赞 <span class="num">128</span></button>
+              <button class="mini-btn fav" type="button">收藏</button>
+              <button class="mini-btn copy" type="button" data-link="#live">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="音乐" data-title="深夜民谣 txt直播小型音乐会">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1501612780327-45045538702b?auto=format&fit=crop&w=700&q=60" alt="txt直播音乐现场中歌手与吉他演奏的舞台灯光" loading="lazy" width="700" height="394">
+            <span class="badge live">直播中</span>
+          </div>
+          <div class="card-body">
+            <h3>深夜民谣 · txt直播小型音乐会</h3>
+            <p>木质舞台、近距离拾音，txt直播保留现场的空间感。弹幕点歌环节同步开启，观众可参与曲目投票。</p>
+            <div class="meta"><span>音乐频道</span><span>9,860 人观看</span></div>
+            <div class="card-foot">
+              <button class="mini-btn like" type="button">赞 <span class="num">96</span></button>
+              <button class="mini-btn fav" type="button">收藏</button>
+              <button class="mini-btn copy" type="button" data-link="#live">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="知识" data-title="镜头语言 txt直播摄影公开课">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=60" alt="txt直播知识分享公开课中讲师演示摄影镜头参数" loading="lazy" width="700" height="394">
+            <span class="badge">今晚 20:00</span>
+          </div>
+          <div class="card-body">
+            <h3>镜头语言 · txt直播摄影公开课</h3>
+            <p>从焦段选择到现场布光，讲师在直播间拆解一支短片的分镜思路，并回答观众提问。</p>
+            <div class="meta"><span>知识频道</span><span>预约 4,120 人</span></div>
+            <div class="card-foot">
+              <button class="mini-btn like" type="button">赞 <span class="num">74</span></button>
+              <button class="mini-btn fav" type="button">收藏</button>
+              <button class="mini-btn copy" type="button" data-link="#live">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="生活" data-title="一人食 txt直播厨房实录">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=700&q=60" alt="txt直播生活方式频道中厨房台面与食材准备画面" loading="lazy" width="700" height="394">
+            <span class="badge live">直播中</span>
+          </div>
+          <div class="card-body">
+            <h3>一人食 · txt直播厨房实录</h3>
+            <p>不摆盘的日常晚餐，txt直播用俯拍机位还原从备菜到出锅的完整过程，弹幕同步答疑。</p>
+            <div class="meta"><span>生活频道</span><span>6,530 人观看</span></div>
+            <div class="card-foot">
+              <button class="mini-btn like" type="button">赞 <span class="num">58</span></button>
+              <button class="mini-btn fav" type="button">收藏</button>
+              <button class="mini-btn copy" type="button" data-link="#live">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="赛事" data-title="半决赛 txt直播战术复盘室">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=700&q=60" alt="txt直播赛事频道中球场灯光与观众席全景" loading="lazy" width="700" height="394">
+            <span class="badge">明日 19:30</span>
+          </div>
+          <div class="card-body">
+            <h3>半决赛 · txt直播战术复盘室</h3>
+            <p>做客演播室的前队员与解说员同屏连线，结合txt直播回放画面逐段拆解关键回合。</p>
+            <div class="meta"><span>赛事频道</span><span>预约 7,900 人</span></div>
+            <div class="card-foot">
+              <button class="mini-btn like" type="button">赞 <span class="num">112</span></button>
+              <button class="mini-btn fav" type="button">收藏</button>
+              <button class="mini-btn copy" type="button" data-link="#live">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="知识" data-title="城市夜行 txt直播建筑漫谈">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=700&q=60" alt="txt直播夜间城市建筑外立面与街道灯光" loading="lazy" width="700" height="394">
+            <span class="badge">周五 21:00</span>
+          </div>
+          <div class="card-body">
+            <h3>城市夜行 · txt直播建筑漫谈</h3>
+            <p>走街串巷的移动直播，txt直播带你观察老街区改造后的立面细节，讲解材料与光线的关系。</p>
+            <div class="meta"><span>知识频道</span><span>预约 3,410 人</span></div>
+            <div class="card-foot">
+              <button class="mini-btn like" type="button">赞 <span class="num">63</span></button>
+              <button class="mini-btn fav" type="button">收藏</button>
+              <button class="mini-btn copy" type="button" data-link="#live">复制链接</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="empty-tip" id="emptyTip" hidden>没有匹配的直播场次，试试更换关键词，例如“赛事”“音乐”“知识”。</p>
+    </div>
+  </section>
+
+  <!-- 为什么选择 -->
+  <section id="why" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">WHY TXT LIVE</span>
+        <h2>txt直播如何保证流畅与清晰的观看体验</h2>
+        <p>直播体验由推流、编码、分发与播放四个环节共同决定。txt直播在这些环节上做了针对性设计，让观众少等待、少卡顿，让创作者更专注于内容本身。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <h3>自适应码流</h3>
+          <p>txt直播会根据观众当前网络状况自动切换清晰度，弱网下优先保证画面连续性，避免长时间缓冲。</p>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <h3>低延迟推流</h3>
+          <p>主播端支持主备双线路推流，txt直播在边缘节点就近接入，减少往返跳数，降低互动延迟。</p>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <h3>回放自动生成</h3>
+          <p>直播结束后，txt直播会在数分钟内生成可回放版本，并保留时间轴章节，便于定位关键片段。</p>
+        </div>
+        <div class="step">
+          <div class="num">4</div>
+          <h3>多端同步</h3>
+          <p>手机、平板与桌面端进度可同步续播，txt直播的回放页面在切换设备后仍能回到上次观看位置。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 直播场景 -->
+  <section id="scenes">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <h2>从演播室到户外：txt直播覆盖的直播场景</h2>
+          <p>不同场景对直播的要求差异很大。txt直播针对演播室、体育场馆、音乐现场、户外移动与教学课堂提供差异化的机位方案与推流建议，让内容和画面互相成就。</p>
+          <ul>
+            <li><strong>体育赛事：</strong>多机位切换加实时数据挂载，txt直播在比分变化时同步刷新画面信息层。</li>
+            <li><strong>音乐现场：</strong>独立音频通道与现场拾音，保留乐器的动态与空间感。</li>
+            <li><strong>知识分享：</strong>屏幕共享与讲师机位画中画，重点内容可即时放大。</li>
+            <li><strong>户外移动：</strong>聚合网络推流，txt直播在信号波动时维持画面稳定。</li>
+          </ul>
+        </div>
+        <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=60" alt="txt直播户外移动直播设备的稳定器与手机云台" loading="lazy" width="800" height="534">
+      </div>
+    </div>
+  </section>
+
+  <!-- 回放精选 -->
+  <section id="replay" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">REPLAY</span>
+        <h2>txt直播回放精选</h2>
+        <p>错过了直播也没关系。txt直播回放保留了原始画质与完整弹幕记录，支持按章节跳转，适合反复观看与二次创作参考。</p>
+      </div>
+      <div class="news-grid">
+        <article class="news">
+          <span class="date">回放 · 12月2日</span>
+          <h3>年度城市跑者之夜 · 全程回放</h3>
+          <p>三小时不间断直播，包含赛前热身、赛道跟拍与颁奖环节。txt直播回放已按公里数打好章节标记，可直接跳到冲线瞬间。</p>
+        </article>
+        <article class="news">
+          <span class="date">回放 · 11月29日</span>
+          <h3>独立音乐人专场 · 小型现场回放</h3>
+          <p>整场十二首曲目无删减，txt直播保留了现场环境声与观众合唱段落，耳机聆听时层次清晰。</p>
+        </article>
+        <article class="news">
+          <span class="date">回放 · 11月26日</span>
+          <h3>纪录片剪辑拆解 · 直播课回放</h3>
+          <p>讲师在课堂上逐帧讲解节奏点与转场设计，txt直播回放附带课件时间点，便于对照学习。</p>
+        </article>
+        <article class="news">
+          <span class="date">回放 · 11月22日</span>
+          <h3>夜间市集漫游 · 移动直播回放</h3>
+          <p>手持稳定器加轻量化设备完成了整条街区的移动直播，txt直播在回放中保留了原始方向与步伐节奏。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 资讯 -->
+  <section id="news">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">NEWS</span>
+        <h2>txt直播资讯与平台动态</h2>
+        <p>了解txt直播近期的功能更新、直播计划与内容策划，第一时间掌握热门场次安排。</p>
+      </div>
+      <div class="news-grid">
+        <article class="news">
+          <span class="date">2026年12月3日</span>
+          <h3>txt直播上线章节回放，长场次也能快速定位</h3>
+          <p>针对三小时以上的长场次直播，txt直播新增章节标记功能。主播可在开播前预设章节，回放生成后自动对齐时间轴，观众点击章节即可跳转至对应片段。</p>
+        </article>
+        <article class="news">
+          <span class="date">2026年11月28日</span>
+          <h3>冬季赛事直播季启动，txt直播增加多路解说</h3>
+          <p>本赛季txt直播为热门赛事提供主解说与嘉宾解说双路音频，观众可在直播页面自行切换，画面保持同步。</p>
+        </article>
+        <article class="news">
+          <span class="date">2026年11月20日</span>
+          <h3>创作者扶持计划：txt直播开放演播室预约</h3>
+          <p>中小型演出与公开课可通过txt直播预约演播室时段，平台提供基础机位与调音支持，降低开播门槛。</p>
+        </article>
+        <article class="news">
+          <span class="date">2026年11月12日</span>
+          <h3>txt直播优化移动端播放，切后台不再中断</h3>
+          <p>移动端直播在切换应用或锁屏后，音频可继续播放；返回页面时txt直播会从当前进度恢复画面。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">FAQ</span>
+        <h2>关于txt直播的常见问题</h2>
+        <p>以下是观众与主播最常咨询的问题，点击即可展开查看解答。</p>
+      </div>
+      <div class="faq">
+        <details class="qa" open>
+          <summary>txt直播需要付费才能观看吗？</summary>
+          <div class="ans">txt直播的大部分公开场次可免费观看。部分专场或课程类直播由主播自行设定观看方式，直播页会提前标明，处于什么状态一目了然。</div>
+        </details>
+        <details class="qa">
+          <summary>直播回放会保留多久？</summary>
+          <div class="ans">常规场次回放在直播结束后长期保留；特殊场次以主播设置为准。txt直播会在直播页与回放页标注该场次的回放期限。</div>
+        </details>
+        <details class="qa">
+          <summary>如何在txt直播预约即将开始的直播？</summary>
+          <div class="ans">在直播卡片上点击预约，开播前会收到页面内提醒。预约状态保存在当前浏览器，更换设备后需重新预约。</div>
+        </details>
+        <details class="qa">
+          <summary>观看时画面卡顿，可以从哪里调整？</summary>
+          <div class="ans">txt直播会依据当前网络自动调节清晰度。若仍感卡顿，可由观看者手动将清晰度调至较低档，或稍等数秒待自适应完成。</div>
+        </details>
+        <details class="qa">
+          <summary>主播在txt直播开播需要什么条件？</summary>
+          <div class="ans">准备一台可录制设备的终端与稳定网络即可开播。txt直播支持网页端推流与常见推流软件接入，直播画质建议不低于 720p。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section>
+    <div class="wrap">
+      <div class="cta">
+        <h2>订阅 txt直播 直播日历</h2>
+        <p>填写邮箱，获取每周txt直播的热门场次预告、回放上线提醒与创作者招募信息。我们只发送与直播相关内容，可随时退订。</p>
+        <form class="subscribe" id="subForm" novalidate>
+          <label for="email" style="position:absolute;left:-9999px">邮箱地址</label>
+          <input id="email" type="email" placeholder="your@email.com" autocomplete="email">
+          <button type="submit">订阅预告</button>
+        </form>
+        <p class="form-note" id="subNote" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand">txt直播</div>
+        <p>txt直播是专注高清在线直播、直播回放与直播资讯的品牌平台，为观众与创作者提供稳定、清晰的直播体验。</p>
+      </div>
+      <div>
+        <h3>直播频道</h3>
+        <ul>
+          <li><a href="#live">体育赛事直播</a></li>
+          <li><a href="#live">音乐现场直播</a></li>
+          <li><a href="#live">知识分享直播</a></li>
+          <li><a href="#live">生活方式直播</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>平台栏目</h3>
+        <ul>
+          <li><a href="#replay">txt直播回放</a></li>
+          <li><a href="#news">直播资讯</a></li>
+          <li><a href="#why">播放体验</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>关于</h3>
+        <ul>
+          <li><a href="#scenes">直播场景</a></li>
+          <li><a href="#top">回到首页</a></li>
+          <li>内容合作：live@txtzhibo.example</li>
+          <li>更新时间：2026年12月3日</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 txt直播 · 保留所有权利</span>
+      <span>关键词：txt直播、在线直播、直播回放、直播资讯</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('mainnav');
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.textContent = open ? '收起' : '菜单';
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(window.innerWidth <= 768){
+        nav.classList.remove('open');
+        burger.setAttribute('aria-expanded','false');
+        burger.textContent = '菜单';
+      }
+      nav.querySelectorAll('a').forEach(function(x){x.removeAttribute('aria-current');});
+      a.setAttribute('aria-current','true');
+    });
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  /* 搜索 + 标签筛选 */
+  var q = document.getElementById('q');
+  var tags = document.querySelectorAll('#tags .tag');
+  var cards = document.querySelectorAll('#cardGrid .card');
+  var emptyTip = document.getElementById('emptyTip');
+  var activeTag = 'all';
+
+  function filterCards(){
+    var kw = (q.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tag = card.getAttribute('data-tag');
+      var title = (card.getAttribute('data-title') || card.textContent).toLowerCase();
+      var tagOk = (activeTag === 'all') || (tag === activeTag);
+      var kwOk = kw === '' || title.indexOf(kw) > -1;
+      var show = tagOk && kwOk;
+      card.hidden = !show;
+      if(show) visible++;
+    });
+    emptyTip.hidden = visible !== 0;
+  }
+
+  q.addEventListener('input', filterCards);
+  tags.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      tags.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      activeTag = btn.getAttribute('data-tag');
+      filterCards();
+    });
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('.num');
+      var n = parseInt(numEl.textContent, 10) || 0;
+      if(btn.classList.contains('on')){
+        btn.classList.remove('on');
+        numEl.textContent = n - 1;
+      }else{
+        btn.classList.add('on');
+        numEl.textContent = n + 1;
+        showToast('已为「' + btn.closest('.card').getAttribute('data-title') + '」点赞');
+      }
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.fav').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('on');
+      btn.textContent = on ? '已收藏 ✓' : '收藏';
+      showToast(on ? '已加入收藏列表' : '已取消收藏');
+    });
+  });
+
+  /* 复制链接 */
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var url = location.origin + location.pathname + (btn.getAttribute('data-link') || '');
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){ showToast('直播链接已复制'); });
+      }else{
+        showToast('已生成链接，请手动复制地址栏地址');
+      }
+    });
+  });
+
+  /* 订阅表单 */
+  var form = document.getElementById('subForm');
+  var note = document.getElementById('subNote');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = document.getElementById('email').value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      note.textContent = '请输入有效的邮箱地址，例如 your@email.com';
+      note.style.color = '#ffd9b8';
+      return;
+    }
+    note.textContent = '订阅成功，下次直播预告会发送到 ' + email;
+    note.style.color = '#c8f0d8';
+    form.reset();
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 520){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
